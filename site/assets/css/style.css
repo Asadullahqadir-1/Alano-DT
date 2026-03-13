@@ -48,6 +48,16 @@ body::before {
   z-index: -1;
 }
 
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+  opacity: 0.52;
+}
+
 a { color: var(--brand-3); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
@@ -68,6 +78,34 @@ header {
   justify-content: space-between;
   gap: 18px;
   padding: 12px 0;
+}
+
+.jackpot-ticker {
+  border-top: 1px solid #efdaaf;
+  border-bottom: 1px solid #efdaaf;
+  background: linear-gradient(90deg, #fff1cb 0%, #f9ffe9 40%, #eef8ff 100%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.jackpot-track {
+  display: inline-block;
+  padding: 9px 0;
+  min-width: 100%;
+  animation: tickerSlide 22s linear infinite;
+}
+
+.jackpot-item {
+  display: inline-block;
+  margin-right: 28px;
+  font-family: 'Chakra Petch', sans-serif;
+  letter-spacing: 0.3px;
+  font-size: 0.88rem;
+  color: #6b430e;
+}
+
+.jackpot-item strong {
+  color: #0f3d65;
 }
 
 .logo {
@@ -389,6 +427,11 @@ table.meta td:first-child { color: var(--muted); width: 140px; }
   to { transform: rotate(360deg); }
 }
 
+@keyframes tickerSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @media (max-width: 920px) {
   .layout { grid-template-columns: 1fr; }
   .hero { padding: 22px; }
@@ -406,5 +449,9 @@ table.meta td:first-child { color: var(--muted); width: 140px; }
     font-size: 1rem;
     padding: 14px 16px;
     border-radius: 12px;
+  }
+  .jackpot-item {
+    margin-right: 20px;
+    font-size: 0.8rem;
   }
 }
